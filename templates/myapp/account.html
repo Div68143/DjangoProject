@@ -1,0 +1,1 @@
+{% extends "myapp/base.html" %}{% block main %}<div class="grid"><section><h1>Your week, in order.</h1>Keep deadlines, notes and completed work in one private list.</section><article><h2>{{ heading }}</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button>{{ heading }}</button> <a href="{% url other %}">{{ other|title }}</a></form></article></div>{% endblock %}

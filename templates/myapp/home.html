@@ -1,11 +1,13 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Home</title>
-</head>
-<body>
-    <h1>Hello, {{ user.username }}!</h1>
-    <p>You’re on the home page.</p>
-    <a href="{% url 'logout' %}">Logout</a>
-</body>
-</html>
+{% extends "myapp/base.html" %}{% block main %}<section><h1>My task board</h1>{{ completed }} of {{ total }} completed · {{ today }}</section>
+<div class="grid"><article><h2>{% if task %}Edit task{% else %}New task{% endif %}</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button>Save task</button> <a href="/">Clear</a></form></article>
+    <div>
+        <form action="/">
+            <input type="search"
+                   name="q"
+                   value="{{ q }}"
+                   placeholder="Find a task and press Enter">
+        </form>
+        {% for t in tasks %}<article><span class="pill">{% if t.done %}Complete{% elif t.due and t.due < today %}Overdue{% else %}Open{% endif %}</span> {{ t.due|default:"No deadline" }}<h2>{{ t.title }}</h2>{{ t.notes|linebreaks }}<form class="row" action="/change/{{ t.pk }}/" method="post">{% csrf_token %}<button>{% if t.done %}Reopen{% else %}Complete{% endif %}</button><a href="/edit/{{ t.pk }}/">Edit</a><button class="danger"
+                                                                                                                                                                                                                                                                                                                                                                                                                                    name="action"
+                                                                                                                                                                                                                                                                                                                                                                                                                                    value="delete"
+                                                                                                                                                                                                                                                                                                                                                                                                                                    onclick="return confirm('Delete task?')">Delete</button></form></article>{% empty %}<p>No matching tasks.</p>{% endfor %}</div></div>{% endblock %}
