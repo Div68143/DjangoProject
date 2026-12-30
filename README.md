@@ -1,5 +1,15 @@
 # Daybook · Private task board
 
+**[Open the live app](https://div68143.github.io/DjangoProject/)**
+
+## Public edition
+
+The live version uses [web](web/) on GitHub Pages and a [shared data service](service/) with persistent storage. It opens a new workspace automatically. Use **Workspace** to copy the private key for use on another device. Keep it confidential. Use test data only.
+
+## Local Python edition
+
+The original Python application below runs independently with local accounts and its own database. Local and online data are separate.
+
 A Django task manager with registration, sign-in, personal deadlines, notes, search and task completion. Each query is scoped to the signed-in account.
 
 ## Try it
